@@ -3,10 +3,12 @@
 
     // Only lets logged-in users through
     async function protect(req, res, next) {
-    const token = req.cookies && req.cookies.token;
+    const header = req.headers.authorization;
+    const bearer = header && header.startsWith("Bearer ") ? header.split(" ")[1] : null;
+    const token = bearer || (req.cookies && req.cookies.token);
     if (!token) {
-        return res.status(401).json({ error: "Not logged in" });
-    }
+    return res.status(401).json({ error: "Not logged in" });
+}
 
     let decoded;
     try {
