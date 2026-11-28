@@ -22,7 +22,8 @@
 
     res.cookie("token", token, cookieOptions);
     res.status(status).json({
-        user: { id: user._id, name: user.name, email: user.email, role: user.role },
+    token,
+    user: { id: user._id, name: user.name, email: user.email, role: user.role },
     });
     }
 
