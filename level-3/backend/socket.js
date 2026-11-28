@@ -32,9 +32,10 @@ function initSocket(httpServer) {
   // Runs once for every connection attempt: only logged-in users get through
   io.use(async (socket, next) => {
     try {
-      const cookies = parseCookies(socket.handshake.headers.cookie);
-      if (!cookies.token) {
-        return next(new Error("Not logged in"));
+     const cookies = parseCookies(socket.handshake.headers.cookie);
+     const token = (socket.handshake.auth && socket.handshake.auth.token) || cookies.token;
+    if (!token) {
+     return next(new Error("Not logged in"));
       }
 
       const decoded = jwt.verify(cookies.token, process.env.JWT_SECRET);
